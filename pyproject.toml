@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geo-lint-ai"
+version = "0.0.1"
+description = "Deterministic linter for AI readability (GEO): catches CSR shells, low signal-to-noise, broken Markdown conversion and bad RAG chunking. Zero LLM cost."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Xia" }]
+keywords = ["geo", "generative-engine-optimization", "linter", "rag", "llm", "seo", "ci"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geolint_ai"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/geolint_ai", "README.md", "LICENSE", "pyproject.toml"]
