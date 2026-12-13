@@ -37,7 +37,7 @@
     "W001": "failed",
     "W002": "skipped",
     "W003": "skipped",
-    "W004": "failed",
+    "W004": "skipped",
     "W005": "skipped",
     "W006": "skipped",
     "W007": "skipped",
@@ -53,6 +53,7 @@
     "W000": "requires a URL target",
     "W002": "insufficient_content",
     "W003": "no_tables",
+    "W004": "no_visible_content",
     "W005": "fewer_than_2_chunks",
     "W006": "fewer_than_2_chunks",
     "W007": "requires --render",
@@ -77,6 +78,8 @@
       },
       "evidence": {
         "tokens_main": 0,
+        "tokens_all_visible": 0,
+        "scripts": 1,
         "empty_mount_points": [
           {
             "selector": "#root",
@@ -90,20 +93,6 @@
         ]
       },
       "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w001-suspected-csr-shell"
-    },
-    {
-      "rule_id": "W004",
-      "rule_name": "heading-hierarchy-skip",
-      "severity": "warning",
-      "message": "Page has no H1",
-      "metric": null,
-      "threshold": null,
-      "location": null,
-      "evidence": {
-        "check": "missing-h1",
-        "first_heading": null
-      },
-      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w004-heading-hierarchy-skip"
     }
   ],
   "suppressed": []

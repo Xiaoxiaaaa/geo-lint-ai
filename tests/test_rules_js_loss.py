@@ -14,6 +14,28 @@ def test_csr_shell_triggers_w001_with_noscript_evidence():
     assert d.location is not None and d.location.line == 11
 
 
+def test_shell_without_known_mount_point_triggers_w001():
+    report = lint(fixture_html("csr_shell_sveltekit.html"))
+    d = next(d for d in report.diagnostics if d.rule_id == "W001")
+    assert "loads 1 script" in d.message
+    assert d.evidence["tokens_all_visible"] == 0
+    # an empty page should not also be told it lacks an H1
+    assert report.rule_status["W004"] is RuleStatus.SKIPPED
+    assert report.skip_reasons["W004"] == "no_visible_content"
+
+
+def test_short_static_page_without_scripts_is_not_a_shell():
+    assert "W001" not in ids(lint("<html><body><h1>Hi</h1><p>Short note.</p></body></html>"))
+
+
+def test_jsonld_only_scripts_do_not_count():
+    html = (
+        "<html><body><h1>Hi</h1><p>Short.</p>"
+        '<script type="application/ld+json">{"@type":"Thing"}</script></body></html>'
+    )
+    assert "W001" not in ids(lint(html))
+
+
 def test_ssr_nextjs_with_content_does_not_trigger():
     report = lint(fixture_html("ssr_nextjs.html"))
     assert "W001" not in ids(report)

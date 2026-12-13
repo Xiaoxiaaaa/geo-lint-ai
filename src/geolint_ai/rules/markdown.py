@@ -277,6 +277,8 @@ class HeadingHierarchySkip(Rule):
     fix = "Choose heading levels for document structure, and size them with CSS."
 
     def check(self, ctx: AnalysisContext) -> Iterable[Diagnostic]:
+        if ctx.tokens_all_visible == 0:
+            raise SkipRule("no_visible_content")  # an empty shell is W001's job
         cfg = ctx.config.rules.heading
         hs = headings(ctx)
         out: list[Diagnostic] = []

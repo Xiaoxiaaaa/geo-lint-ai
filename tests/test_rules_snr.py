@@ -12,8 +12,21 @@ def test_high_noise_triggers_w002_with_top_noise():
     assert d.metric is not None and d.metric < 0.25
     top = d.evidence["top_noise"]
     assert [t["selector"] for t in top][:2] == ["header", "footer"]
-    assert any("cookie" in t["selector"] for t in top)
     assert top == sorted(top, key=lambda t: -t["tokens"])
+
+
+def test_noise_blocks_are_found_by_content_not_by_tag():
+    links = "".join(f"<li><a href='/p/{i}'>Popular package number {i}</a></li>" for i in range(80))
+    article = " ".join(["Requests is an elegant and simple HTTP library for Python."] * 8)
+    html = (
+        f"<html><body><div class='x1'><ul>{links}</ul></div>"
+        f"<main><h1>requests</h1><p>{article}</p></main></body></html>"
+    )
+    report = lint(html, overrides={"thresholds": {"min_snr": 0.99}})
+    d = next(d for d in report.diagnostics if d.rule_id == "W002")
+    top = d.evidence["top_noise"]
+    assert top[0]["selector"] == "div.x1"  # no nav/footer tag or class needed
+    assert all(t["selector"] != "main" for t in top)  # blocks with main text are entered
 
 
 def test_clean_article_passes_and_snr_is_at_most_one():

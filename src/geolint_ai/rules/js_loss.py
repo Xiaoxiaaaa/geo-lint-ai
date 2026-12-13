@@ -31,14 +31,12 @@ _NOSCRIPT_JS = re.compile(
 
 def inline_script_ratio(ctx: AnalysisContext) -> float:
     total = len(ctx.raw_html.encode("utf-8"))
-    if total == 0:
-        return 0.0
-    script_bytes = sum(
-        len((s.string or s.get_text() or "").encode("utf-8"))
-        for s in ctx.soup.find_all("script")
-        if not s.get("src")
-    )
-    return script_bytes / total
+    return ctx.raw_facts.inline_script_bytes / total if total else 0.0
+
+
+def script_count(ctx: AnalysisContext) -> int:
+    """Executable scripts (JSON-LD and other data blocks excluded)."""
+    return ctx.raw_facts.script_count
 
 
 def empty_mount_points(ctx: AnalysisContext) -> list[dict[str, Any]]:
@@ -65,9 +63,10 @@ class SuspectedCsrShell(Rule):
     explain = (
         "Triggers when Tokens(main_text) < csr_min_tokens (50) AND either an SPA mount "
         "point (#root, #app, #__next, #__nuxt, #___gatsby, #svelte, app-root, "
-        "[data-reactroot], [ng-version]) is empty after cleaning, or inline <script> "
-        "bytes exceed csr_script_ratio (0.7) of the HTML. SSR pages that keep content "
-        "inside #__next do not trigger."
+        "[data-reactroot], [ng-version]) is empty after cleaning, inline <script> "
+        "bytes exceed csr_script_ratio (0.7) of the HTML, or the whole body has fewer "
+        "than csr_min_tokens visible tokens while the page runs scripts. SSR pages that "
+        "keep content inside #__next do not trigger."
     )
     fix = (
         "Render the core content and JSON-LD on the server: SSR, SSG or prerendering "
@@ -81,25 +80,31 @@ class SuspectedCsrShell(Rule):
             return []
         mounts = empty_mount_points(ctx)
         ratio = inline_script_ratio(ctx)
-        if not mounts and ratio <= th.csr_script_ratio:
+        scripts = script_count(ctx)
+        # Third signal, beyond RFC 5.2.1: frameworks without a known mount id
+        # (SvelteKit, Ember, custom loaders) leave a body with no visible text.
+        empty_body = ctx.tokens_all_visible < th.csr_min_tokens and scripts > 0
+        if not mounts and ratio <= th.csr_script_ratio and not empty_body:
             return []
         evidence: dict[str, object] = {
             "tokens_main": tokens,
+            "tokens_all_visible": ctx.tokens_all_visible,
+            "scripts": scripts,
             "empty_mount_points": mounts,
             "inline_script_ratio": round(ratio, 4),
         }
-        noscript = [
-            dom.collapse_ws(n.get_text(" "))[:200]
-            for n in ctx.soup.find_all("noscript")
-            if _NOSCRIPT_JS.search(n.get_text(" "))
-        ]
+        noscript = [t[:200] for t in ctx.raw_facts.noscript if _NOSCRIPT_JS.search(t)]
         if noscript:
             evidence["noscript"] = noscript
-        reason = (
-            f"empty mount point {mounts[0]['selector']}"
-            if mounts
-            else f"inline scripts are {ratio:.0%} of the HTML"
-        )
+        if mounts:
+            reason = f"empty mount point {mounts[0]['selector']}"
+        elif ratio > th.csr_script_ratio:
+            reason = f"inline scripts are {ratio:.0%} of the HTML"
+        else:
+            reason = (
+                f"the body has only {ctx.tokens_all_visible} visible tokens "
+                f"but loads {scripts} script(s)"
+            )
         loc = None
         if mounts:
             line = mounts[0]["line"]

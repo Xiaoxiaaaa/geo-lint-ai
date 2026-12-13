@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -13,49 +14,64 @@ from geolint_ai.models import Diagnostic, Severity
 from geolint_ai.rules.base import Rule, SkipRule, register
 from geolint_ai.rules.patterns import count_fact_signals
 
-NOISE_SELECTORS = (
-    "nav",
-    "header",
-    "footer",
-    "aside",
-    "[role=navigation]",
-    "[role=banner]",
-    "[role=contentinfo]",
-    "[role=complementary]",
-    "[role=dialog]",
-    "[class*=cookie]",
-    "[id*=cookie]",
-    "[class*=consent]",
-    "[id*=consent]",
-    "[class*=newsletter]",
-    "[class*=related]",
-    "[class*=breadcrumb]",
-)
+_WS_ALL = re.compile(r"\s+")
+_MIN_KEY = 20  # characters; shorter main-text lines are too ambiguous to match
+_MAX_KEYS = 200
+_MAX_DEPTH = 40
 
 
 def snr(ctx: AnalysisContext) -> float:
     return ctx.tokens_main / max(1, ctx.tokens_all_visible)
 
 
+def _main_keys(main_text: str) -> list[str]:
+    """Whitespace-free main-text lines, used to recognise blocks that hold main content.
+
+    Whitespace is removed on both sides because trafilatura and BeautifulSoup
+    put spaces around inline tags differently (and CJK text has none).
+    """
+    keys = [_WS_ALL.sub("", ln) for ln in main_text.splitlines()]
+    keys = [k for k in keys if len(k) >= _MIN_KEY and "|" not in k]
+    if len(keys) > _MAX_KEYS:
+        step = len(keys) / _MAX_KEYS
+        keys = [keys[int(i * step)] for i in range(_MAX_KEYS)]
+    return keys
+
+
 def noise_sources(ctx: AnalysisContext, limit: int = 5) -> list[dict[str, Any]]:
-    """Largest boilerplate blocks (outermost matches only), by token count."""
-    body = dom.body_of(ctx.cleaned_soup)
-    candidates: list[Tag] = []
-    seen: set[int] = set()
-    for selector in NOISE_SELECTORS:
-        for el in body.select(selector):
-            if id(el) not in seen and el.name not in ("main", "article", "body"):
-                seen.add(id(el))
-                candidates.append(el)
-    candidate_ids = {id(el) for el in candidates}
-    outer = [el for el in candidates if not any(id(p) in candidate_ids for p in el.parents)]
+    """The largest blocks that contain no main content, by token count.
+
+    Walks down from <body>: a child that contains main-content text is entered,
+    a child that does not is a noise block (reported whole). This finds
+    boilerplate whatever its tag or class: nav, footers, cookie banners, but
+    also e.g. tab panels that are hidden with CSS only (RFC 4.2 limitation).
+    """
+    keys = _main_keys(ctx.main_text)
     rows: list[dict[str, Any]] = []
-    for el in outer:
-        tokens = ctx.token_count(dom.visible_text(el))
-        if tokens:
+
+    def visit(el: Tag, depth: int) -> None:
+        for child in el.children:
+            if not isinstance(child, Tag):
+                continue
+            text = dom.visible_text(child)
+            if not text:
+                continue
+            flat = _WS_ALL.sub("", text)
+            if keys and any(k in flat for k in keys):
+                if depth < _MAX_DEPTH:
+                    visit(child, depth + 1)
+                continue
             rows.append(
-                {"selector": dom.selector_for(el), "line": dom.line_of(el), "tokens": tokens}
+                {
+                    "selector": dom.selector_for(child),
+                    "line": dom.line_of(child),
+                    "tokens": ctx.token_count(text),
+                }
             )
+
+    body = dom.body_of(ctx.cleaned_soup)
+    if isinstance(body, Tag):
+        visit(body, 0)
     rows.sort(key=lambda r: (-r["tokens"], r["line"] or 0, r["selector"]))
     return rows[:limit]
 

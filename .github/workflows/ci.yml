@@ -21,6 +21,8 @@ jobs:
       - run: ruff format --check src tests scripts
       - run: mypy src
       - run: python scripts/gen_rules_doc.py --check
+      # rebuild the bundled o200k_base from gpt-oss and compare (RFC 12.3)
+      - run: python scripts/build_encoding.py --check
 
   test:
     runs-on: ${{ matrix.os }}
@@ -40,9 +42,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
-      # Until the bundled o200k_base file is committed, fetch it once via
-      # `geo-lint setup` (verified against tiktoken's pinned SHA-256).
-      - run: geo-lint setup
       - run: pytest
       # compare our tokenizer with tiktoken's own download (needs network)
       - run: pytest -m network

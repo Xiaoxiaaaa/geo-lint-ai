@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from bs4 import BeautifulSoup, Comment, Tag
@@ -75,9 +76,48 @@ def jsonld_types(blocks: list[Any]) -> list[str]:
     return sorted(found)
 
 
+_DATA_SCRIPT_TYPES = ("application/ld+json", "application/json", "importmap", "text/template")
+
+
+@dataclass(frozen=True)
+class RawFacts:
+    """What the rules need from the raw DOM, recorded before cleaning removes it.
+
+    Collecting these during cleaning means the page is parsed once (html.parser
+    is the most expensive step on large pages).
+    """
+
+    jsonld: list[Any] = field(default_factory=list)
+    script_count: int = 0  # executable scripts (data blocks excluded)
+    inline_script_bytes: int = 0  # all inline <script> bodies, data blocks included
+    noscript: list[str] = field(default_factory=list)
+
+
+def raw_facts(soup: BeautifulSoup) -> RawFacts:
+    count = 0
+    inline = 0
+    for s in soup.find_all("script"):
+        if str(s.get("type", "")).strip().lower() not in _DATA_SCRIPT_TYPES:
+            count += 1
+        if not s.get("src"):
+            inline += len((s.string or s.get_text() or "").encode("utf-8"))
+    return RawFacts(
+        jsonld=extract_jsonld(soup),
+        script_count=count,
+        inline_script_bytes=inline,
+        noscript=[collapse_ws(n.get_text(" ")) for n in soup.find_all("noscript")],
+    )
+
+
 def clean(html: str) -> BeautifulSoup:
     """Return a new, cleaned DOM. Source line numbers are preserved."""
+    return clean_with_facts(html)[0]
+
+
+def clean_with_facts(html: str) -> tuple[BeautifulSoup, RawFacts]:
+    """Parse once: record RawFacts, then clean the same tree in place."""
     soup = parse(html)
+    facts = raw_facts(soup)
     for tag in soup.find_all(REMOVED_TAGS):
         tag.decompose()
     for tag in soup.find_all(is_explicitly_hidden):
@@ -85,7 +125,7 @@ def clean(html: str) -> BeautifulSoup:
             tag.decompose()
     for comment in soup.find_all(string=lambda s: isinstance(s, Comment)):
         comment.extract()
-    return soup
+    return soup, facts
 
 
 def body_of(soup: BeautifulSoup) -> Tag | BeautifulSoup:

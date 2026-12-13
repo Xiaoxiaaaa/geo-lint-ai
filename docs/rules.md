@@ -60,7 +60,7 @@ referenced by ID or name in `--ignore`, `--select` and `[rules]`.
 
 **The HTML looks like a client-side-rendering shell with no readable content.**
 
-*How it is computed.* Triggers when Tokens(main_text) < csr_min_tokens (50) AND either an SPA mount point (#root, #app, #__next, #__nuxt, #___gatsby, #svelte, app-root, [data-reactroot], [ng-version]) is empty after cleaning, or inline <script> bytes exceed csr_script_ratio (0.7) of the HTML. SSR pages that keep content inside #__next do not trigger.
+*How it is computed.* Triggers when Tokens(main_text) < csr_min_tokens (50) AND either an SPA mount point (#root, #app, #__next, #__nuxt, #___gatsby, #svelte, app-root, [data-reactroot], [ng-version]) is empty after cleaning, inline <script> bytes exceed csr_script_ratio (0.7) of the HTML, or the whole body has fewer than csr_min_tokens visible tokens while the page runs scripts. SSR pages that keep content inside #__next do not trigger.
 
 *How to fix.* Render the core content and JSON-LD on the server: SSR, SSG or prerendering (Next.js, Nuxt, Astro, prerender.io).
 

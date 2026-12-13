@@ -86,9 +86,19 @@
             "tokens": 350
           },
           {
-            "selector": "div.cookie-banner",
-            "line": 51,
-            "tokens": 84
+            "selector": "main",
+            "line": 55,
+            "tokens": 17
+          },
+          {
+            "selector": "div > button:nth-of-type(1)",
+            "line": 53,
+            "tokens": 2
+          },
+          {
+            "selector": "div > button:nth-of-type(2)",
+            "line": 53,
+            "tokens": 2
           }
         ]
       },

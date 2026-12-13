@@ -40,18 +40,27 @@ class AnalysisContext:
 
     @cached_property
     def soup(self) -> BeautifulSoup:
-        """The raw DOM (scripts, noscript etc. still present)."""
+        """The raw DOM (scripts, noscript etc. still present). Parsed on demand only;
+        rules should prefer `raw_facts`, which comes free with the cleaned DOM."""
         return dom.parse(self.raw_html)
 
     @cached_property
+    def _cleaned(self) -> tuple[BeautifulSoup, dom.RawFacts]:
+        return dom.clean_with_facts(self.raw_html)
+
+    @property
+    def raw_facts(self) -> dom.RawFacts:
+        return self._cleaned[1]
+
+    @property
     def jsonld_blocks(self) -> list[Any]:
-        return dom.extract_jsonld(self.soup)
+        return self.raw_facts.jsonld
 
     # --- cleaned -----------------------------------------------------------
 
-    @cached_property
+    @property
     def cleaned_soup(self) -> BeautifulSoup:
-        return dom.clean(self.raw_html)
+        return self._cleaned[0]
 
     @cached_property
     def cleaned_html(self) -> str:

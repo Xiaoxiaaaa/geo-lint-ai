@@ -31,7 +31,6 @@ All of these are front-end engineering defects that can be detected deterministi
 ```bash
 git clone https://github.com/Xiaoxiaaaa/geo-lint-ai && cd geo-lint-ai
 pip install -e .
-geo-lint setup        # one-time: fetch the o200k_base tokenizer for offline use (see below)
 ```
 
 The PyPI package will be `geo-lint-ai`; the command is `geo-lint`. Python 3.10+.
@@ -111,7 +110,13 @@ W004 = "error"
 
 ## Tokenizer and offline use
 
-Token counts use tiktoken's `o200k_base` encoding. The plan (RFC section 12.3) is to bundle it in the wheel, generated from OpenAI's Apache-2.0 `gpt-oss` tokenizer with `scripts/build_encoding.py`, which checks that the result is byte-identical to the official file. Until that file is committed, run `geo-lint setup` once per machine or CI cache. It downloads the encoding into `~/.cache/geo-lint/tiktoken/` and verifies its SHA-256. After that, local-file linting needs no network.
+Token counts use tiktoken's `o200k_base` encoding, which ships inside the package, so linting local files needs no network at all. The file is generated from OpenAI's Apache-2.0 `gpt-oss` tokenizer by `scripts/build_encoding.py`, which checks that the result is byte-identical to the official tiktoken file (RFC section 12.3). `cl100k_base` is not bundled: run `geo-lint setup --encoding cl100k_base` once to cache it.
+
+## Architecture
+
+![geo-lint architecture: fetchers feed a pure core that parses, extracts, tokenizes, chunks and runs rules; reporters render the result](docs/architecture.svg)
+
+Fetchers do all the I/O. The core turns bytes and config into a report with no network access, so its JSON output is deterministic. Reporters only render that report.
 
 ## Non-goals
 
@@ -128,6 +133,10 @@ pytest --update-snapshots           # after an intended change to report output
 ruff check src tests scripts && mypy src
 python scripts/gen_rules_doc.py     # regenerate docs/rules.md after changing a rule's text
 ```
+
+## Third-party notices
+
+`src/geolint_ai/data/tiktoken/o200k_base.tiktoken` is converted from the `tokenizer.json` of [openai/gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) (Apache License 2.0). See the `NOTICE` and `LICENSE-gpt-oss` files in that directory. The split pattern and special tokens come from [tiktoken](https://github.com/openai/tiktoken) (MIT).
 
 ## License
 

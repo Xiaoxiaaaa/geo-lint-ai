@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="geo-lint architecture: fetchers turn URLs, files and stdin into FetchResults; a pure core parses each page once, extracts and chunks it, and runs six rule groups; reporters print terminal, JSON or dump views and set the exit code." font-family="Inter, system-ui, sans-serif">
+<rect x="0" y="0" width="1200" height="640" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b5b6e"/></marker></defs>
+<text x="20" y="58" font-size="12" font-weight="700" fill="#0b0b10">Inputs · geolint_ai.fetchers</text>
+<text x="950" y="58" font-size="12" font-weight="700" fill="#0b0b10">Outputs · geolint_ai.reporters</text>
+<rect x="290" y="36" width="630" height="580" rx="10" fill="#eafaf2" stroke="#00a862" stroke-width="2"/>
+<text x="310" y="58" font-size="12" font-weight="700" fill="#00a862">geolint_ai.core + rules · pure: bytes + config in, report out, no I/O</text>
+<rect x="20" y="80" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="130.0" y="104.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">HttpFetcher</text>
+<text x="130.0" y="120.0" text-anchor="middle" font-size="11" fill="#4a4a57">URL · httpx · no JS · 10 MiB cap</text>
+<rect x="20" y="150" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="130.0" y="174.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">LocalFetcher</text>
+<text x="130.0" y="190.0" text-anchor="middle" font-size="11" fill="#4a4a57">files · globs · dirs · charset sniff</text>
+<rect x="20" y="220" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="130.0" y="244.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">StdinFetcher</text>
+<text x="130.0" y="260.0" text-anchor="middle" font-size="11" fill="#4a4a57">&#x27;-&#x27; or --stdin</text>
+<rect x="20" y="320" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="130.0" y="344.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">PreflightCache</text>
+<text x="130.0" y="360.0" text-anchor="middle" font-size="11" fill="#4a4a57">robots.txt · llms.txt, once per origin</text>
+<rect x="20" y="420" width="220" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="130.0" y="444.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Config</text>
+<text x="130.0" y="460.0" text-anchor="middle" font-size="11" fill="#4a4a57">CLI &gt; .geolint.toml &gt; profile</text>
+<path d="M240 107 L262 107" fill="none" stroke="#5b5b6e" stroke-width="1.4"/>
+<path d="M240 177 L262 177" fill="none" stroke="#5b5b6e" stroke-width="1.4"/>
+<path d="M240 247 L262 247" fill="none" stroke="#5b5b6e" stroke-width="1.4"/>
+<path d="M262 107 L262 247" fill="none" stroke="#5b5b6e" stroke-width="1.4"/>
+<path d="M262 117 L308 117" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="257" y="230" font-size="11" fill="#4a4a57" font-style="italic" transform="rotate(-90 257 230)">FetchResult</text>
+<path d="M240 347 L282 347 L282 415 L308 415" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="296" y="392" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">PreflightResult</text>
+<path d="M240 447 L308 447" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="296" y="478" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">ResolvedConfig</text>
+<rect x="310" y="90" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="395.0" y="114.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Parse once</text>
+<text x="395.0" y="130.0" text-anchor="middle" font-size="11" fill="#4a4a57">html.parser · line numbers</text>
+<rect x="520" y="90" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="605.0" y="114.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Cleaned DOM</text>
+<text x="605.0" y="130.0" text-anchor="middle" font-size="11" fill="#4a4a57">− script, style, svg, hidden</text>
+<rect x="730" y="90" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="815.0" y="114.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">trafilatura</text>
+<text x="815.0" y="130.0" text-anchor="middle" font-size="11" fill="#4a4a57">main_text · main_markdown</text>
+<rect x="310" y="190" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="395.0" y="214.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">RawFacts</text>
+<text x="395.0" y="230.0" text-anchor="middle" font-size="11" fill="#4a4a57">JSON-LD · scripts · noscript</text>
+<rect x="520" y="190" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="605.0" y="214.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">markdownify</text>
+<text x="605.0" y="230.0" text-anchor="middle" font-size="11" fill="#4a4a57">page_markdown · each table</text>
+<rect x="730" y="190" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="815.0" y="214.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">tiktoken o200k_base</text>
+<text x="815.0" y="230.0" text-anchor="middle" font-size="11" fill="#4a4a57">bundled · token counts</text>
+<rect x="730" y="270" width="170" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="815.0" y="294.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Chunker</text>
+<text x="815.0" y="310.0" text-anchor="middle" font-size="11" fill="#4a4a57">fixed | markdown · 512 / 50</text>
+<path d="M480 117 L518 117" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M690 117 L728 117" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M395 144 L395 188" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="401" y="172" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">before removal</text>
+<path d="M605 144 L605 188" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M815 144 L815 188" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="821" y="172" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">text</text>
+<path d="M815 244 L815 268" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="821" y="260" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">main_markdown</text>
+<path d="M640 244 L640 297 L728 297" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="646" y="316" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">body if main &lt; 30%</text>
+<path d="M395 244 L395 398" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="401" y="330" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">scripts, JSON-LD</text>
+<path d="M570 244 L570 398" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="576" y="372" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">tables, headings</text>
+<path d="M815 324 L815 398" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="821" y="366" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic">chunks</text>
+<rect x="310" y="400" width="590" height="60" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="605.0" y="427.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Rule engine</text>
+<text x="605.0" y="443.0" text-anchor="middle" font-size="11" fill="#4a4a57">skip if a capability is missing or the fetch was blocked → check → severity (profile, overrides)</text>
+<path d="M605 460 L605 488" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="310" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="357.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">preflight</text>
+<text x="357.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">E002 I001 I003</text>
+<rect x="409" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="456.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">fetch</text>
+<text x="456.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">E003 W000</text>
+<rect x="508" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="555.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">js_loss</text>
+<text x="555.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">W001</text>
+<rect x="607" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="654.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">snr</text>
+<text x="654.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">W002 I002</text>
+<rect x="706" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="753.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">markdown</text>
+<text x="753.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">W003 W004</text>
+<rect x="805" y="490" width="95" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="852.5" y="514.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">rag_chunks</text>
+<text x="852.5" y="530.0" text-anchor="middle" font-size="11" fill="#4a4a57">W005 W006 W008</text>
+<text x="310" y="590" font-size="11" fill="#4a4a57">E001 / W007 need --render (v0.2): registered and reported as skipped.</text>
+<rect x="950" y="90" width="230" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="1065.0" y="114.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">TargetReport</text>
+<text x="1065.0" y="130.0" text-anchor="middle" font-size="11" fill="#4a4a57">diagnostics · metrics · rule status</text>
+<path d="M900 430 L930 430 L930 117 L948 117" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="934" y="300" text-anchor="start" font-size="11" fill="#4a4a57" font-style="italic" transform="rotate(-90 934 300)">report</text>
+<path d="M962 144 L962 467" fill="none" stroke="#5b5b6e" stroke-width="1.4"/>
+<path d="M962 227 L978 227" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="980" y="200" width="200" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="1080.0" y="224.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Terminal</text>
+<text x="1080.0" y="240.0" text-anchor="middle" font-size="11" fill="#4a4a57">Rich, grouped by target</text>
+<path d="M962 297 L978 297" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="980" y="270" width="200" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="1080.0" y="294.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">JSON</text>
+<text x="1080.0" y="310.0" text-anchor="middle" font-size="11" fill="#4a4a57">byte-identical · --print-schema</text>
+<path d="M962 367 L978 367" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="980" y="340" width="200" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="1080.0" y="364.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Dump views</text>
+<text x="1080.0" y="380.0" text-anchor="middle" font-size="11" fill="#4a4a57">--dump-md · -chunks · -text</text>
+<path d="M962 467 L978 467" fill="none" stroke="#5b5b6e" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="980" y="440" width="200" height="54" rx="6" fill="#ffffff" stroke="#0b0b10" stroke-width="1.3"/>
+<text x="1080.0" y="464.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0b0b10">Exit code</text>
+<text x="1080.0" y="480.0" text-anchor="middle" font-size="11" fill="#4a4a57">0 pass · 1 ≥ --fail-on · 2 runtime</text>
+</svg>
