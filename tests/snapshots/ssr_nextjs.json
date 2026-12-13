@@ -1,0 +1,84 @@
+{
+  "target": "ssr_nextjs.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 1268,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 172,
+    "tokens_all_visible": 172,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": 1.0,
+    "fact_density": 8.1395,
+    "table_expected": 0,
+    "table_retained": 0,
+    "table_retention": null,
+    "heading_outline": [
+      [
+        1,
+        "Release notes 4.2"
+      ],
+      [
+        2,
+        "Faster imports"
+      ],
+      [
+        2,
+        "Audit log"
+      ],
+      [
+        2,
+        "Storage pricing"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 1,
+    "rag_split_rate": null,
+    "rag_orphan_rate": null,
+    "rag_integrity": null,
+    "jsonld_types_raw": [
+      "Article"
+    ],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "passed",
+    "W003": "skipped",
+    "W004": "passed",
+    "W005": "skipped",
+    "W006": "skipped",
+    "W007": "skipped",
+    "W008": "skipped",
+    "I001": "skipped",
+    "I002": "skipped",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W003": "no_tables",
+    "W005": "fewer_than_2_chunks",
+    "W006": "fewer_than_2_chunks",
+    "W007": "requires --render",
+    "W008": "fewer_than_2_chunks",
+    "I001": "requires a URL target or --site-url",
+    "I002": "insufficient_content",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [],
+  "suppressed": []
+}

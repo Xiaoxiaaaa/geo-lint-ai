@@ -1,0 +1,5 @@
+User-agent: PerplexityBot
+Disallow: /*.html$
+
+User-agent: *
+Disallow: /tmp/

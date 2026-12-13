@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>How we cut p95 latency by 38% | Acme Engineering</title></head>
+<body>
+<nav><a href="/">Home</a> <a href="/blog">Blog</a></nav>
+<main>
+<article>
+  <h1>How we cut p95 latency by 38%</h1>
+  <p>In October 2026 the Acme search API served 1.2 billion requests with a p95 latency of 410ms. By the end of November the p95 latency was 254ms, a 38% reduction, without adding servers.</p>
+  <h2>Where the time went</h2>
+  <p>Tracing 10,000 slow requests showed that 61% of the time was spent waiting on a single Postgres query that scanned 3 tables. The query ran once per request even when the result was cached in Redis.</p>
+  <h2>The fix</h2>
+  <p>We moved the cache check in front of the query and added a covering index on the orders table. The index is 1.4 GB and took 22 minutes to build online.</p>
+  <table>
+    <thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>p50 latency</td><td>120ms</td><td>95ms</td></tr>
+      <tr><td>p95 latency</td><td>410ms</td><td>254ms</td></tr>
+      <tr><td>DB CPU</td><td>72%</td><td>41%</td></tr>
+    </tbody>
+  </table>
+  <h2>Results</h2>
+  <p>Database CPU dropped from 72% to 41%, which postponed a planned $18,000 per month hardware upgrade by at least 2 quarters.</p>
+</article>
+</main>
+<footer><p>© 2026 Acme Inc.</p></footer>
+</body>
+</html>

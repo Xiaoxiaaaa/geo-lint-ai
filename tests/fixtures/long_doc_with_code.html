@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pipeline reference | Acme Docs</title></head>
+<body>
+<main>
+<article>
+<h1>Pipeline reference</h1>
+<p>This page documents the event pipeline end to end: stages, the reference implementation and the tables it writes.</p>
+<h2>Stage 1</h2>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The reference implementation of every stage is shown below.</p>
+<pre><code class="language-python">def step_0(batch):
+    """Process stage 0 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 0]
+    return write_rows(rows, table='events_0')
+
+def step_1(batch):
+    """Process stage 1 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 1]
+    return write_rows(rows, table='events_1')
+
+def step_2(batch):
+    """Process stage 2 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 2]
+    return write_rows(rows, table='events_2')
+
+def step_3(batch):
+    """Process stage 3 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 3]
+    return write_rows(rows, table='events_3')
+
+def step_4(batch):
+    """Process stage 4 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 4]
+    return write_rows(rows, table='events_4')
+
+def step_5(batch):
+    """Process stage 5 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 5]
+    return write_rows(rows, table='events_5')
+
+def step_6(batch):
+    """Process stage 6 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 6]
+    return write_rows(rows, table='events_6')
+
+def step_7(batch):
+    """Process stage 7 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 7]
+    return write_rows(rows, table='events_7')
+
+def step_8(batch):
+    """Process stage 8 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 8]
+    return write_rows(rows, table='events_8')
+
+def step_9(batch):
+    """Process stage 9 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 9]
+    return write_rows(rows, table='events_9')
+
+def step_10(batch):
+    """Process stage 10 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 10]
+    return write_rows(rows, table='events_10')
+
+def step_11(batch):
+    """Process stage 11 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 11]
+    return write_rows(rows, table='events_11')
+
+def step_12(batch):
+    """Process stage 12 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 12]
+    return write_rows(rows, table='events_12')
+
+def step_13(batch):
+    """Process stage 13 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 13]
+    return write_rows(rows, table='events_13')
+
+def step_14(batch):
+    """Process stage 14 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 14]
+    return write_rows(rows, table='events_14')
+
+def step_15(batch):
+    """Process stage 15 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 15]
+    return write_rows(rows, table='events_15')
+
+def step_16(batch):
+    """Process stage 16 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 16]
+    return write_rows(rows, table='events_16')
+
+def step_17(batch):
+    """Process stage 17 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 17]
+    return write_rows(rows, table='events_17')
+
+def step_18(batch):
+    """Process stage 18 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 18]
+    return write_rows(rows, table='events_18')
+
+def step_19(batch):
+    """Process stage 19 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 19]
+    return write_rows(rows, table='events_19')
+
+def step_20(batch):
+    """Process stage 20 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 20]
+    return write_rows(rows, table='events_20')
+
+def step_21(batch):
+    """Process stage 21 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 21]
+    return write_rows(rows, table='events_21')
+
+def step_22(batch):
+    """Process stage 22 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 22]
+    return write_rows(rows, table='events_22')
+
+def step_23(batch):
+    """Process stage 23 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 23]
+    return write_rows(rows, table='events_23')
+
+def step_24(batch):
+    """Process stage 24 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 24]
+    return write_rows(rows, table='events_24')
+
+def step_25(batch):
+    """Process stage 25 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 25]
+    return write_rows(rows, table='events_25')
+
+def step_26(batch):
+    """Process stage 26 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 26]
+    return write_rows(rows, table='events_26')
+
+def step_27(batch):
+    """Process stage 27 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 27]
+    return write_rows(rows, table='events_27')
+
+def step_28(batch):
+    """Process stage 28 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 28]
+    return write_rows(rows, table='events_28')
+
+def step_29(batch):
+    """Process stage 29 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 29]
+    return write_rows(rows, table='events_29')
+
+def step_30(batch):
+    """Process stage 30 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 30]
+    return write_rows(rows, table='events_30')
+
+def step_31(batch):
+    """Process stage 31 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 31]
+    return write_rows(rows, table='events_31')
+
+def step_32(batch):
+    """Process stage 32 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 32]
+    return write_rows(rows, table='events_32')
+
+def step_33(batch):
+    """Process stage 33 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 33]
+    return write_rows(rows, table='events_33')
+
+def step_34(batch):
+    """Process stage 34 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 34]
+    return write_rows(rows, table='events_34')
+
+def step_35(batch):
+    """Process stage 35 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 35]
+    return write_rows(rows, table='events_35')
+
+def step_36(batch):
+    """Process stage 36 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 36]
+    return write_rows(rows, table='events_36')
+
+def step_37(batch):
+    """Process stage 37 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 37]
+    return write_rows(rows, table='events_37')
+
+def step_38(batch):
+    """Process stage 38 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 38]
+    return write_rows(rows, table='events_38')
+
+def step_39(batch):
+    """Process stage 39 of the pipeline."""
+    rows = [normalise(r) for r in batch if r.get('stage') == 39]
+    return write_rows(rows, table='events_39')
+</code></pre>
+<h2>Stage 2</h2>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<h2>Tables</h2>
+<table>
+<thead><tr><th>Table</th><th>Rows per day</th><th>Retention</th><th>Layout</th></tr></thead>
+<tbody>
+<tr><td>events_0</td><td>1000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_1</td><td>2000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_2</td><td>3000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_3</td><td>4000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_4</td><td>5000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_5</td><td>6000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_6</td><td>7000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_7</td><td>8000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_8</td><td>9000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_9</td><td>10000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_10</td><td>11000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_11</td><td>12000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_12</td><td>13000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_13</td><td>14000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_14</td><td>15000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_15</td><td>16000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_16</td><td>17000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_17</td><td>18000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_18</td><td>19000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_19</td><td>20000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_20</td><td>21000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_21</td><td>22000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_22</td><td>23000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_23</td><td>24000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_24</td><td>25000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_25</td><td>26000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_26</td><td>27000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_27</td><td>28000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_28</td><td>29000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_29</td><td>30000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_30</td><td>31000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_31</td><td>32000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_32</td><td>33000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_33</td><td>34000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_34</td><td>35000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_35</td><td>36000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_36</td><td>37000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_37</td><td>38000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_38</td><td>39000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_39</td><td>40000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_40</td><td>41000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_41</td><td>42000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_42</td><td>43000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_43</td><td>44000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_44</td><td>45000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_45</td><td>46000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_46</td><td>47000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_47</td><td>48000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_48</td><td>49000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_49</td><td>50000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_50</td><td>51000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_51</td><td>52000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_52</td><td>53000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_53</td><td>54000</td><td>5 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_54</td><td>55000</td><td>6 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_55</td><td>56000</td><td>7 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_56</td><td>57000</td><td>1 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_57</td><td>58000</td><td>2 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_58</td><td>59000</td><td>3 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+<tr><td>events_59</td><td>60000</td><td>4 days</td><td>partitioned by day, clustered by customer id and event type</td></tr>
+</tbody>
+</table>
+<h2>Stage 3</h2>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<h2>Stage 4</h2>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+<p>The ingestion service reads events from the queue, validates the schema and writes them to the warehouse in batches of 500 rows. Each batch is retried up to 3 times with exponential backoff before it is moved to the dead-letter queue for review.</p>
+<p>It also keeps a checksum of every batch so that replays are idempotent. This means operators can re-run a whole day of traffic without creating duplicate rows.</p>
+</article>
+</main>
+</body>
+</html>

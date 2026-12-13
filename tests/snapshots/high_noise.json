@@ -1,0 +1,109 @@
+{
+  "target": "high_noise.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 7384,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 79,
+    "tokens_all_visible": 851,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": 0.0928,
+    "fact_density": 0.0,
+    "table_expected": 0,
+    "table_retained": 0,
+    "table_retention": null,
+    "heading_outline": [
+      [
+        1,
+        "Contact us"
+      ]
+    ],
+    "chunk_source": "body",
+    "chunk_source_reason": "main content is 9% of visible text (< 30%); chunking the whole body instead",
+    "chunk_count": 3,
+    "rag_split_rate": 0.0,
+    "rag_orphan_rate": 0.0,
+    "rag_integrity": 1.0,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "failed",
+    "W003": "skipped",
+    "W004": "passed",
+    "W005": "passed",
+    "W006": "passed",
+    "W007": "skipped",
+    "W008": "passed",
+    "I001": "skipped",
+    "I002": "skipped",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W003": "no_tables",
+    "W007": "requires --render",
+    "I001": "requires a URL target or --site-url",
+    "I002": "insufficient_content",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W002",
+      "rule_name": "low-snr",
+      "severity": "warning",
+      "message": "Signal-to-noise ratio 0.09 < 0.25 (79 main / 851 visible tokens)",
+      "metric": 0.0928,
+      "threshold": 0.25,
+      "location": null,
+      "evidence": {
+        "tokens_main": 79,
+        "tokens_all_visible": 851,
+        "top_noise": [
+          {
+            "selector": "header",
+            "line": 5,
+            "tokens": 400
+          },
+          {
+            "selector": "footer",
+            "line": 59,
+            "tokens": 350
+          },
+          {
+            "selector": "main",
+            "line": 55,
+            "tokens": 17
+          },
+          {
+            "selector": "div > button:nth-of-type(1)",
+            "line": 53,
+            "tokens": 2
+          },
+          {
+            "selector": "div > button:nth-of-type(2)",
+            "line": 53,
+            "tokens": 2
+          }
+        ]
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w002-low-snr"
+    }
+  ],
+  "suppressed": []
+}

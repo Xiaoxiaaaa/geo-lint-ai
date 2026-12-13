@@ -1,0 +1,101 @@
+{
+  "target": "div_grid_table.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 1168,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 64,
+    "tokens_all_visible": 68,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": null,
+    "fact_density": 7.8125,
+    "table_expected": 2,
+    "table_retained": 1,
+    "table_retention": 0.5,
+    "heading_outline": [
+      [
+        1,
+        "Pricing"
+      ],
+      [
+        2,
+        "Plan comparison"
+      ],
+      [
+        2,
+        "Feature matrix"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 1,
+    "rag_split_rate": null,
+    "rag_orphan_rate": null,
+    "rag_integrity": null,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "skipped",
+    "W003": "failed",
+    "W004": "passed",
+    "W005": "skipped",
+    "W006": "skipped",
+    "W007": "skipped",
+    "W008": "skipped",
+    "I001": "skipped",
+    "I002": "skipped",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W002": "insufficient_content",
+    "W005": "fewer_than_2_chunks",
+    "W006": "fewer_than_2_chunks",
+    "W007": "requires --render",
+    "W008": "fewer_than_2_chunks",
+    "I001": "requires a URL target or --site-url",
+    "I002": "insufficient_content",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W003",
+      "rule_name": "md-table-collapsed",
+      "severity": "warning",
+      "message": "Table retention 0.50 < 0.85 (1 of 2 tables lost in Markdown): aria-pseudo-table",
+      "metric": 0.5,
+      "threshold": 0.85,
+      "location": {
+        "line": 18,
+        "column": 3,
+        "selector": "main > div.pricing-matrix[role=grid]",
+        "chunk_index": null
+      },
+      "evidence": {
+        "reasons": [
+          "aria-pseudo-table"
+        ],
+        "expected": 2,
+        "retained": 1
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w003-md-table-collapsed"
+    }
+  ],
+  "suppressed": []
+}

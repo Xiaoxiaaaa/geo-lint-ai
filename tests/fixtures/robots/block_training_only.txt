@@ -1,0 +1,7 @@
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /

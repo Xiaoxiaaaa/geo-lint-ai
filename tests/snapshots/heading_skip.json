@@ -1,0 +1,157 @@
+{
+  "target": "heading_skip.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 636,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 67,
+    "tokens_all_visible": 69,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": null,
+    "fact_density": 1.4925,
+    "table_expected": 0,
+    "table_retained": 0,
+    "table_retention": null,
+    "heading_outline": [
+      [
+        2,
+        "Acme"
+      ],
+      [
+        2,
+        "Plans"
+      ],
+      [
+        4,
+        "Enterprise add-ons"
+      ],
+      [
+        3,
+        ""
+      ],
+      [
+        2,
+        "Frequently asked questions"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 1,
+    "rag_split_rate": null,
+    "rag_orphan_rate": null,
+    "rag_integrity": null,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "skipped",
+    "W003": "skipped",
+    "W004": "failed",
+    "W005": "skipped",
+    "W006": "skipped",
+    "W007": "skipped",
+    "W008": "skipped",
+    "I001": "skipped",
+    "I002": "skipped",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W002": "insufficient_content",
+    "W003": "no_tables",
+    "W005": "fewer_than_2_chunks",
+    "W006": "fewer_than_2_chunks",
+    "W007": "requires --render",
+    "W008": "fewer_than_2_chunks",
+    "I001": "requires a URL target or --site-url",
+    "I002": "insufficient_content",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W004",
+      "rule_name": "heading-hierarchy-skip",
+      "severity": "warning",
+      "message": "Page has no H1",
+      "metric": null,
+      "threshold": null,
+      "location": null,
+      "evidence": {
+        "check": "missing-h1",
+        "first_heading": {
+          "level": 2,
+          "text": "Acme",
+          "line": 5
+        }
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w004-heading-hierarchy-skip"
+    },
+    {
+      "rule_id": "W004",
+      "rule_name": "heading-hierarchy-skip",
+      "severity": "warning",
+      "message": "Heading level skips H2 -> H4: \"Enterprise add-ons\"",
+      "metric": 2.0,
+      "threshold": 1.0,
+      "location": {
+        "line": 9,
+        "column": 3,
+        "selector": "main > h4",
+        "chunk_index": null
+      },
+      "evidence": {
+        "check": "level-skip",
+        "heading": {
+          "level": 4,
+          "text": "Enterprise add-ons",
+          "line": 9
+        },
+        "previous": {
+          "level": 2,
+          "text": "Plans",
+          "line": 7
+        }
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w004-heading-hierarchy-skip"
+    },
+    {
+      "rule_id": "W004",
+      "rule_name": "heading-hierarchy-skip",
+      "severity": "warning",
+      "message": "Empty H3 heading",
+      "metric": null,
+      "threshold": null,
+      "location": {
+        "line": 11,
+        "column": 3,
+        "selector": "main > h3",
+        "chunk_index": null
+      },
+      "evidence": {
+        "check": "empty-heading",
+        "heading": {
+          "level": 3,
+          "text": "",
+          "line": 11
+        }
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w004-heading-hierarchy-skip"
+    }
+  ],
+  "suppressed": []
+}
