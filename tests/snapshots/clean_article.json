@@ -1,0 +1,80 @@
+{
+  "target": "clean_article.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 1394,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 210,
+    "tokens_all_visible": 220,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": 0.9545,
+    "fact_density": 9.0476,
+    "table_expected": 1,
+    "table_retained": 1,
+    "table_retention": 1.0,
+    "heading_outline": [
+      [
+        1,
+        "How we cut p95 latency by 38%"
+      ],
+      [
+        2,
+        "Where the time went"
+      ],
+      [
+        2,
+        "The fix"
+      ],
+      [
+        2,
+        "Results"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 1,
+    "rag_split_rate": null,
+    "rag_orphan_rate": null,
+    "rag_integrity": null,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "passed",
+    "W003": "passed",
+    "W004": "passed",
+    "W005": "skipped",
+    "W006": "skipped",
+    "W007": "skipped",
+    "W008": "skipped",
+    "I001": "skipped",
+    "I002": "passed",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W005": "fewer_than_2_chunks",
+    "W006": "fewer_than_2_chunks",
+    "W007": "requires --render",
+    "W008": "fewer_than_2_chunks",
+    "I001": "requires a URL target or --site-url",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [],
+  "suppressed": []
+}

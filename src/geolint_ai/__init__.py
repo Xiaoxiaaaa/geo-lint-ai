@@ -1,3 +1,3 @@
-"""geo-lint: deterministic AI-readability linter. Pre-release placeholder; see README."""
+"""geo-lint: deterministic AI-readability linter."""
 
-__version__ = "0.0.1"
+__version__ = "0.1.0.dev0"

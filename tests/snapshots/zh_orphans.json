@@ -1,0 +1,189 @@
+{
+  "target": "zh_orphans.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 16792,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 4265,
+    "tokens_all_visible": 4265,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": 1.0,
+    "fact_density": 1.4068,
+    "table_expected": 0,
+    "table_retained": 0,
+    "table_retention": null,
+    "heading_outline": [
+      [
+        1,
+        "数据管道说明"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 9,
+    "rag_split_rate": 0.0,
+    "rag_orphan_rate": 0.8889,
+    "rag_integrity": 0.6444,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "passed",
+    "W003": "skipped",
+    "W004": "passed",
+    "W005": "passed",
+    "W006": "failed",
+    "W007": "skipped",
+    "W008": "failed",
+    "I001": "skipped",
+    "I002": "passed",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W003": "no_tables",
+    "W007": "requires --render",
+    "I001": "requires a URL target or --site-url",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W006",
+      "rule_name": "rag-orphan-chunk",
+      "severity": "warning",
+      "message": "8 of 9 chunks are orphaned (orphan rate 0.89 > 0.20)",
+      "metric": 0.8889,
+      "threshold": 0.2,
+      "location": {
+        "line": null,
+        "column": null,
+        "selector": null,
+        "chunk_index": 1
+      },
+      "evidence": {
+        "chunks": [
+          {
+            "index": 1,
+            "tokens": [
+              462,
+              974
+            ],
+            "preview": "记录的结构。这些配置项都可以在控制台中修改，修改后无需重启服务即可生效。其中最常见的问题是时间戳格式不一致，导致分区写入失败并反复重试。 该模块会把失败的批次放",
+            "reasons": [
+              "orphan:这些"
+            ]
+          },
+          {
+            "index": 2,
+            "tokens": [
+              924,
+              1436
+            ],
+            "preview": "反复重试。 该模块会把失败的批次放入死信队列，等待人工复核后再重新投递。上述流程同样适用于离线导入任务，只是批次大小上限更高一些。它们共享同一套重试策略，默认最",
+            "reasons": [
+              "orphan:该"
+            ]
+          },
+          {
+            "index": 3,
+            "tokens": [
+              1386,
+              1898
+            ],
+            "preview": "次大小上限更高一些。它们共享同一套重试策略，默认最多重试三次，每次间隔逐渐加倍。 这些配置项都可以在控制台中修改，修改后无需重启服务即可生效。其中最常见的问题是",
+            "reasons": [
+              "orphan:它们"
+            ]
+          },
+          {
+            "index": 4,
+            "tokens": [
+              1848,
+              2360
+            ],
+            "preview": "修改后无需重启服务即可生效。其中最常见的问题是时间戳格式不一致，导致分区写入失败并反复重试。它支持按租户隔离数据，并在写入前校验每一条记录的结构。 上述流程同样",
+            "reasons": [
+              "orphan:其中"
+            ]
+          },
+          {
+            "index": 5,
+            "tokens": [
+              2310,
+              2822
+            ],
+            "preview": "写入前校验每一条记录的结构。 上述流程同样适用于离线导入任务，只是批次大小上限更高一些。它们共享同一套重试策略，默认最多重试三次，每次间隔逐渐加倍。该模块会把失",
+            "reasons": [
+              "orphan:上述"
+            ]
+          },
+          {
+            "index": 6,
+            "tokens": [
+              2772,
+              3284
+            ],
+            "preview": "默认最多重试三次，每次间隔逐渐加倍。该模块会把失败的批次放入死信队列，等待人工复核后再重新投递。 其中最常见的问题是时间戳格式不一致，导致分区写入失败并反复重试",
+            "reasons": [
+              "orphan:该"
+            ]
+          },
+          {
+            "index": 7,
+            "tokens": [
+              3234,
+              3746
+            ],
+            "preview": "的问题是时间戳格式不一致，导致分区写入失败并反复重试。它支持按租户隔离数据，并在写入前校验每一条记录的结构。这些配置项都可以在控制台中修改，修改后无需重启服务即",
+            "reasons": [
+              "orphan:它"
+            ]
+          },
+          {
+            "index": 8,
+            "tokens": [
+              3696,
+              4206
+            ],
+            "preview": "配置项都可以在控制台中修改，修改后无需重启服务即可生效。 它们共享同一套重试策略，默认最多重试三次，每次间隔逐渐加倍。该模块会把失败的批次放入死信队列，等待人工",
+            "reasons": [
+              "orphan:它们"
+            ]
+          }
+        ]
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w006-rag-orphan-chunk"
+    },
+    {
+      "rule_id": "W008",
+      "rule_name": "rag-low-integrity",
+      "severity": "warning",
+      "message": "RAG integrity 0.64 < 0.80 (split 0.00, orphan 0.89, 9 chunks)",
+      "metric": 0.6444,
+      "threshold": 0.8,
+      "location": null,
+      "evidence": {
+        "split_rate": 0.0,
+        "orphan_rate": 0.8889,
+        "chunks": 9
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w008-rag-low-integrity"
+    }
+  ],
+  "suppressed": []
+}

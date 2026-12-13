@@ -1,0 +1,186 @@
+{
+  "target": "long_doc_with_code.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 23989,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 4957,
+    "tokens_all_visible": 4957,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": 1.0,
+    "fact_density": 4.0549,
+    "table_expected": 1,
+    "table_retained": 1,
+    "table_retention": 1.0,
+    "heading_outline": [
+      [
+        1,
+        "Pipeline reference"
+      ],
+      [
+        2,
+        "Stage 1"
+      ],
+      [
+        2,
+        "Stage 2"
+      ],
+      [
+        2,
+        "Tables"
+      ],
+      [
+        2,
+        "Stage 3"
+      ],
+      [
+        2,
+        "Stage 4"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 12,
+    "rag_split_rate": 0.5,
+    "rag_orphan_rate": 0.0833,
+    "rag_integrity": 0.6667,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "passed",
+    "W003": "passed",
+    "W004": "passed",
+    "W005": "failed",
+    "W006": "passed",
+    "W007": "skipped",
+    "W008": "failed",
+    "I001": "skipped",
+    "I002": "passed",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W007": "requires --render",
+    "I001": "requires a URL target or --site-url",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W005",
+      "rule_name": "rag-broken-structure",
+      "severity": "warning",
+      "message": "6 of 12 chunks cut a code block or table (split rate 0.50 > 0.00)",
+      "metric": 0.5,
+      "threshold": 0.0,
+      "location": {
+        "line": null,
+        "column": null,
+        "selector": null,
+        "chunk_index": 0
+      },
+      "evidence": {
+        "chunks": [
+          {
+            "index": 0,
+            "tokens": [
+              0,
+              512
+            ],
+            "preview": "# Pipeline reference This page documents the event pipeline end to end: stages, ",
+            "reasons": [
+              "split:code"
+            ]
+          },
+          {
+            "index": 4,
+            "tokens": [
+              1848,
+              2360
+            ],
+            "preview": "31(batch): \"\"\"Process stage 31 of the pipeline.\"\"\" rows = [normalise(r) for r in",
+            "reasons": [
+              "split:code"
+            ]
+          },
+          {
+            "index": 6,
+            "tokens": [
+              2772,
+              3284
+            ],
+            "preview": "type | | events\\_7 | 8000 | 1 days | partitioned by day, clustered by customer i",
+            "reasons": [
+              "split:table"
+            ]
+          },
+          {
+            "index": 7,
+            "tokens": [
+              3234,
+              3746
+            ],
+            "preview": "3 days | partitioned by day, clustered by customer id and event type | | events\\",
+            "reasons": [
+              "split:table"
+            ]
+          },
+          {
+            "index": 8,
+            "tokens": [
+              3696,
+              4208
+            ],
+            "preview": "type | | events\\_40 | 41000 | 6 days | partitioned by day, clustered by customer",
+            "reasons": [
+              "split:table"
+            ]
+          },
+          {
+            "index": 9,
+            "tokens": [
+              4158,
+              4670
+            ],
+            "preview": "1 days | partitioned by day, clustered by customer id and event type | | events\\",
+            "reasons": [
+              "split:table"
+            ]
+          }
+        ]
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w005-rag-broken-structure"
+    },
+    {
+      "rule_id": "W008",
+      "rule_name": "rag-low-integrity",
+      "severity": "warning",
+      "message": "RAG integrity 0.67 < 0.80 (split 0.50, orphan 0.08, 12 chunks)",
+      "metric": 0.6667,
+      "threshold": 0.8,
+      "location": null,
+      "evidence": {
+        "split_rate": 0.5,
+        "orphan_rate": 0.0833,
+        "chunks": 12
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w008-rag-low-integrity"
+    }
+  ],
+  "suppressed": []
+}

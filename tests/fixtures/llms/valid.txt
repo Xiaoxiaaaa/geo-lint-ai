@@ -1,0 +1,8 @@
+# Acme
+
+> Acme is a data pipeline for product analytics.
+
+## Docs
+
+- [Quickstart](https://example.com/docs/quickstart.md): install and send the first event
+- [API reference](https://example.com/docs/api.md)

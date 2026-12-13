@@ -1,0 +1,55 @@
+# Example geo-lint configuration. Copy to `.geolint.toml` in your project root,
+# or put the same tables under `[tool.geolint]` in pyproject.toml.
+# Precedence: CLI flags > this file > profile > built-in defaults.
+# Unknown keys are an error, so typos never fail silently.
+
+[geolint]
+profile = "rag-512"          # rag-512 | long-context | strict
+encoding = "o200k_base"      # o200k_base | cl100k_base
+fail_on = "error"            # error | warning | info | never
+
+[chunking]
+size = 512
+overlap = 50
+strategy = "fixed"           # fixed | markdown
+source = "main"              # main | body
+main_fallback_ratio = 0.30   # fall back to body when main < 30% of visible text; 0 disables
+
+[thresholds]
+max_js_loss_rate = 0.30
+min_snr = 0.25
+min_table_retention = 0.85
+max_split_rate = 0.0
+max_orphan_rate = 0.20
+min_rag_integrity = 0.80
+min_fact_density = 0.5
+csr_min_tokens = 50
+csr_script_ratio = 0.7
+
+[rules]
+ignore = ["I001"]            # ids or names
+# select = ["W002", "W003"]  # only run these
+
+[rules.severity]
+W004 = "error"
+"low-snr" = "info"
+
+[rules.heading]
+allow_multiple_h1 = true
+first_heading_must_be_h1 = false
+
+[rules.orphan]
+extra_pronouns = ["Hierbei"]
+
+[preflight]
+# site_url = "https://example.com"   # enables robots.txt / llms.txt checks for local files
+# site_root = "dist"                 # maps dist/docs/index.html to /docs/
+search_bots = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+               "PerplexityBot", "Perplexity-User"]
+search_engines = ["Googlebot", "Bingbot"]   # [] disables this group
+training_bots = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended",
+                 "CCBot", "Meta-ExternalAgent"]
+
+[http]
+timeout = 15
+# user_agent = "oai-searchbot"       # only to test how YOUR site responds to AI crawlers

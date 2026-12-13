@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Limits | Acme</title></head>
+<body>
+<main>
+  <h1>API limits</h1>
+  <p>The limits below apply per API key. Requests above the limit receive HTTP 429 and should be retried with exponential backoff.</p>
+  <table>
+    <tr><th>Endpoint</th><th>Limits</th></tr>
+    <tr>
+      <td>/v1/search</td>
+      <td>
+        <table>
+          <tr><th>Plan</th><th>Requests</th></tr>
+          <tr><td>Free</td><td>60 / min</td></tr>
+          <tr><td>Pro</td><td>600 / min</td></tr>
+        </table>
+      </td>
+    </tr>
+    <tr><td>/v1/export</td><td colspan="1"><ul><li>5 / hour</li><li>1 concurrent</li></ul></td></tr>
+  </table>
+</main>
+</body>
+</html>

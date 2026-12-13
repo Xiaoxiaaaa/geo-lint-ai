@@ -1,0 +1,94 @@
+{
+  "target": "nested_table.html",
+  "final_url": null,
+  "error": null,
+  "fetch": {
+    "kind": "file",
+    "status": null,
+    "bytes": 711,
+    "content_type": null,
+    "truncated": false
+  },
+  "metrics": {
+    "tokens_main": 50,
+    "tokens_all_visible": 57,
+    "tokens_rendered": null,
+    "js_loss_rate": null,
+    "snr": null,
+    "fact_density": 6.0,
+    "table_expected": 1,
+    "table_retained": 0,
+    "table_retention": 0.0,
+    "heading_outline": [
+      [
+        1,
+        "API limits"
+      ]
+    ],
+    "chunk_source": "main",
+    "chunk_source_reason": null,
+    "chunk_count": 1,
+    "rag_split_rate": null,
+    "rag_orphan_rate": null,
+    "rag_integrity": null,
+    "jsonld_types_raw": [],
+    "jsonld_types_rendered": null
+  },
+  "rule_status": {
+    "E001": "skipped",
+    "E002": "skipped",
+    "E003": "skipped",
+    "W000": "skipped",
+    "W001": "passed",
+    "W002": "skipped",
+    "W003": "failed",
+    "W004": "passed",
+    "W005": "skipped",
+    "W006": "skipped",
+    "W007": "skipped",
+    "W008": "skipped",
+    "I001": "skipped",
+    "I002": "skipped",
+    "I003": "skipped"
+  },
+  "skip_reasons": {
+    "E001": "requires --render",
+    "E002": "requires a URL target or --site-url",
+    "E003": "requires a URL target",
+    "W000": "requires a URL target",
+    "W002": "insufficient_content",
+    "W005": "fewer_than_2_chunks",
+    "W006": "fewer_than_2_chunks",
+    "W007": "requires --render",
+    "W008": "fewer_than_2_chunks",
+    "I001": "requires a URL target or --site-url",
+    "I002": "insufficient_content",
+    "I003": "requires a URL target or --site-url"
+  },
+  "diagnostics": [
+    {
+      "rule_id": "W003",
+      "rule_name": "md-table-collapsed",
+      "severity": "warning",
+      "message": "Table retention 0.00 < 0.85 (1 of 1 tables lost in Markdown): nested-table, block-content-in-cell",
+      "metric": 0.0,
+      "threshold": 0.85,
+      "location": {
+        "line": 8,
+        "column": 3,
+        "selector": "main > table",
+        "chunk_index": null
+      },
+      "evidence": {
+        "reasons": [
+          "nested-table",
+          "block-content-in-cell"
+        ],
+        "expected": 1,
+        "retained": 0
+      },
+      "help_url": "https://github.com/Xiaoxiaaaa/geo-lint-ai/blob/main/docs/rules.md#w003-md-table-collapsed"
+    }
+  ],
+  "suppressed": []
+}
